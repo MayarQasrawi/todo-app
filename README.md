@@ -1,73 +1,148 @@
-# React + TypeScript + Vite
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# 📝 Typed ToDo App
 
-Currently, two official plugins are available:
+A simple and fully typed **To-Do application** built with **React** and **TypeScript**.  
+This project demonstrates component-based structure, state management, and prop typing in TypeScript.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
-## React Compiler
+## ✨ Preview
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Add & View Tasks | Mark as Completed | Delete Tasks |
+|:----------------:|:----------------:|:-------------:|
+| ![Add Todo](./screenshots/add-todo.gif) | ![Complete Todo](./screenshots/complete-todo.gif) | ![Delete Todo](./screenshots/delete-todo.gif) |
 
-## Expanding the ESLint configuration
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+---
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## 🚀 Features
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- ✅ Add new To-Do items  
+- ✏️ Mark items as completed  
+- 🗑️ Delete To-Do items (Bonus feature)  
+- 💪 Type-safe props and state using TypeScript interfaces  
+- 🔁 Reusable and modular components  
+
+---
+
+## 🧩 Project Structure
+
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+src/
+├── components/
+│   ├── TodoApp.tsx
+│   ├── TodoItem.tsx
+│   └── TodoInput.tsx
+├── utils
+├── types/
+│   └── todo.ts
+├── App.tsx
+└── main.tsx
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+````
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+
+
+## 🧱 Technologies Used
+
+- ⚛️ React  
+- 🟦 TypeScript  
+- 🎨 CSS or TailwindCSS (for styling)
+- ⚡ Vite (recommended setup)
+
+---
+
+## ⚙️ Installation & Setup
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/<your-username>/typed-todo-app.git
+   cd typed-todo-app
+````
+
+2. **Install dependencies**
+
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
+
+3. **Run the development server**
+
+   ```bash
+   npm run dev
+   # or
+   yarn dev
+   ```
+
+4. **Open your browser**
+   Visit → [http://localhost:5173](http://localhost:5173)
+
+---
+
+## 🧠 Key Concepts
+
+### 📘 TypeScript Interfaces
+
+Defining a ToDo type:
+
+```ts
+export interface Todo {
+  id: number;
+  text: string;
+  completed: boolean;
+}
 ```
+
+Typing props for components:
+
+```ts
+interface TodoItemProps {
+  todo: Todo;
+  onToggle: (id: number) => void;
+  onDelete: (id: number) => void;
+}
+```
+
+---
+
+### 🔁 State Management Example
+
+```tsx
+const [todos, setTodos] = useState<Todo[]>([]);
+
+const addTodo = (text: string) => {
+  const newTodo: Todo = { id: Date.now(), text, completed: false };
+  setTodos([...todos, newTodo]);
+};
+```
+
+---
+
+## 🧩 Utility Function Example
+
+Located in `src/utils/todoUtils.ts`:
+
+```ts
+export const toggleTodoById = (todos: Todo[], id: number): Todo[] =>
+  todos.map((todo) =>
+    todo.id === id ? { ...todo, completed: !todo.completed } : todo
+  );
+```
+
+
+## 🧑‍💻 Author
+
+**Mayar Qasarwa**
+Fullstack Developer — exploring React, TypeScript, and modern web technologies.
+🔗 [LinkedIn Profile](https://www.linkedin.com/in/mayar-qasarwa-971556219/)
+
+
+
+## 🪪 License
+
+This project is licensed under the **MIT License**.
+
+

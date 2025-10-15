@@ -1,25 +1,21 @@
-import { useState } from 'react';
-import type { Todo } from './types/todo';
-import TodoList from './components/TodoList';
-import './styles/TodoApp.css';
-import { generateNewTodo, toggleTodoById } from './utils';
+import { useState } from "react";
+import type { Todo } from "./types/todo";
+import TodoList from "./components/TodoList";
+import TodoHeader from "./components/TodoHeader";
+import TodoFooter from "./components/TodoFooter";
+import "./styles/TodoApp.css";
+import { generateNewTodo, toggleTodoById } from "./utils";
 
 export default function TodoApp() {
   const [todos, setTodos] = useState<Todo[]>([]);
-  const [inputText, setInputText] = useState('');
 
-  const addTodo = () => {
-    if (inputText.trim()) {
-      const newTodo = generateNewTodo(inputText.trim());
-      setTodos([...todos, newTodo]);
-      setInputText('');
-    }
+  const addTodo = (text: string) => {
+    const newTodo = generateNewTodo(text);
+    setTodos([...todos, newTodo]);
   };
 
   const toggleTodo = (id: number) => {
-    setTodos(
-      toggleTodoById(todos, id)
-    );
+    setTodos(toggleTodoById(todos, id));
   };
 
   const deleteTodo = (id: number) => {
@@ -32,30 +28,15 @@ export default function TodoApp() {
   return (
     <main className="app-container">
       <section className="app-content">
-        <h1 className="app-title">My ToDo List</h1>
-
-        <div className="add-todo-section">
-          <input
-            type="text"
-            value={inputText}
-            onChange={(e) => setInputText(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && addTodo()}
-            placeholder="Add a new todo..."
-            className="todo-input"
-            aria-label="New todo text"
-          />
-          <button onClick={addTodo} className="add-btn">
-            Add
-          </button>
-        </div>
+        <TodoHeader onAdd={addTodo} />
 
         <TodoList todos={todos} onToggle={toggleTodo} onDelete={deleteTodo} />
 
         {todos.length > 0 && (
-          <footer className="stats">
-            <span className="stats-number">{remainingCount}</span> remaining •{' '}
-            <span className="stats-number">{completedCount}</span> completed
-          </footer>
+          <TodoFooter
+            remainingCount={remainingCount}
+            completedCount={completedCount}
+          />
         )}
       </section>
     </main>
