@@ -1,27 +1,23 @@
-
 # 📝 Typed ToDo App
 
 A simple and fully typed **To-Do application** built with **React** and **TypeScript**.  
 This project demonstrates component-based structure, state management, and prop typing in TypeScript.
 
-
 ## ✨ Preview
 
-| Add & View Tasks | Mark as Completed | Delete Tasks |
-|:----------------:|:----------------:|:-------------:|
+|            Add & View Tasks             |                 Mark as Completed                 |                 Delete Tasks                  |
+| :-------------------------------------: | :-----------------------------------------------: | :-------------------------------------------: |
 | ![Add Todo](./screenshots/add-todo.gif) | ![Complete Todo](./screenshots/complete-todo.gif) | ![Delete Todo](./screenshots/delete-todo.gif) |
-
-
 
 ---
 
 ## 🚀 Features
 
-- ✅ Add new To-Do items  
-- ✏️ Mark items as completed  
-- 🗑️ Delete To-Do items (Bonus feature)  
-- 💪 Type-safe props and state using TypeScript interfaces  
-- 🔁 Reusable and modular components  
+- ✅ Add new To-Do items
+- ✏️ Mark items as completed
+- 🗑️ Delete To-Do items (Bonus feature)
+- 💪 Type-safe props and state using TypeScript interfaces
+- 🔁 Reusable and modular components
 
 ---
 
@@ -40,18 +36,14 @@ src/
 ├── App.tsx
 └── main.tsx
 
-````
-
-
+```
 
 ## 🧱 Technologies Used
 
-- ⚛️ React  
-- 🟦 TypeScript  
-- 🎨 CSS or TailwindCSS (for styling)
-- ⚡ Vite (recommended setup)
-
----
+- ⚛️ React
+- 🟦 TypeScript
+- 🎨 CSS
+- ⚡ Vite
 
 ## ⚙️ Installation & Setup
 
@@ -59,6 +51,8 @@ src/
    ```bash
    git clone https://github.com/<your-username>/typed-todo-app.git
    cd typed-todo-app
+   ```
+
 ````
 
 2. **Install dependencies**
@@ -67,7 +61,7 @@ src/
    npm install
    # or
    yarn install
-   ```
+````
 
 3. **Run the development server**
 
@@ -79,8 +73,6 @@ src/
 
 4. **Open your browser**
    Visit → [http://localhost:5173](http://localhost:5173)
-
----
 
 ## 🧠 Key Concepts
 
@@ -132,17 +124,12 @@ export const toggleTodoById = (todos: Todo[], id: number): Todo[] =>
   );
 ```
 
-
 ## 🧑‍💻 Author
 
 **Mayar Qasarwa**
 Fullstack Developer — exploring React, TypeScript, and modern web technologies.
 🔗 [LinkedIn Profile](https://www.linkedin.com/in/mayar-qasarwa-971556219/)
 
-
-
 ## 🪪 License
 
 This project is licensed under the **MIT License**.
-
-
