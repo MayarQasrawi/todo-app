@@ -9,7 +9,7 @@ This project demonstrates component-based structure, state management, and prop 
 | :-------------------------------------: | :-----------------------------------------------: | :-------------------------------------------: |
 | ![Add Todo](./screenshots/add-todo.gif) | ![Complete Todo](./screenshots/complete-todo.gif) | ![Delete Todo](./screenshots/delete-todo.gif) |
 
----
+
 
 ## 🚀 Features
 
@@ -19,7 +19,7 @@ This project demonstrates component-based structure, state management, and prop 
 - 💪 Type-safe props and state using TypeScript interfaces
 - 🔁 Reusable and modular components
 
----
+
 
 ## 🧩 Project Structure
 
@@ -53,7 +53,6 @@ src/
    cd typed-todo-app
    ```
 
-````
 
 2. **Install dependencies**
 
@@ -61,7 +60,7 @@ src/
    npm install
    # or
    yarn install
-````
+
 
 3. **Run the development server**
 
@@ -98,7 +97,7 @@ interface TodoItemProps {
 }
 ```
 
----
+
 
 ### 🔁 State Management Example
 
@@ -111,7 +110,7 @@ const addTodo = (text: string) => {
 };
 ```
 
----
+
 
 ## 🧩 Utility Function Example
 
